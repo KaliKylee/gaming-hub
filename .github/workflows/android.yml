@@ -49,6 +49,17 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: bash ./gradlew :domain:test :app:assembleRelease --stacktrace
 
+      # O download de artefatos pode ser bloqueado em algumas ferramentas; o log não é.
+      - name: Mostrar o esquema do banco (para guardar no repositório)
+        if: always()
+        run: |
+          find app/schemas -name '*.json' 2>/dev/null | sort | while read -r f; do
+            echo "=== ARQUIVO: $f"
+            cat "$f"
+            echo
+            echo "=== FIM: $f"
+          done
+
       - uses: actions/upload-artifact@v7
         with:
           name: gaming-hub-apk
