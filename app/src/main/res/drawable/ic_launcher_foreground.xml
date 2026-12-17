@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Controle de videogame dentro da área segura do ícone adaptativo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFBBA8FF"
+        android:fillType="evenOdd"
+        android:pathData="M40,38h28c9,0 14,7 15.5,17l1.5,10c1,7 -6,10 -10.500,5l-7,-8h-25l-7,8c-4.500,5 -11.500,2 -10.500,-5l1.500,-10c1.500,-10 6.500,-17 15.500,-17zM40,44v4.500h-4.500v5h4.500v4.500h5v-4.500h4.500v-5h-4.500v-4.500zM68.500,44a3,3 0,1 0,0.010 0zM62.500,51a3,3 0,1 0,0.010 0z" />
+</vector>

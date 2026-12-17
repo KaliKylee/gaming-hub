@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gaming Hub</string>
+
+    <string name="nav_home">Início</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_achievements">Conquistas</string>
+    <string name="nav_stats">Estatísticas</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="home_total_games">Jogos</string>
+    <string name="home_favorites">Favoritos</string>
+    <string name="home_playtime_title">Tempo de jogo</string>
+    <string name="home_playtime_unavailable">Ainda não é medido. Essa função chega na Fase 4.</string>
+    <string name="home_recent_title">Adicionados recentemente</string>
+    <string name="home_recent_empty">Nenhum jogo ainda.</string>
+
+    <string name="library_empty_title">Sua biblioteca está vazia</string>
+    <string name="library_empty_message">Adicionar jogos chega na Fase 2.</string>
+
+    <string name="under_construction">Em construção</string>
+    <string name="achievements_coming">As conquistas chegam na Fase 5.</string>
+    <string name="stats_coming">As estatísticas dependem do tempo de jogo, que chega na Fase 4.</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="dynamic_color_title">Cores do papel de parede</string>
+    <string name="dynamic_color_body">Usa as cores do seu aparelho no lugar das cores do app.</string>
+    <string name="dynamic_color_unsupported">Disponível a partir do Android 12.</string>
+    <string name="settings_about">Sobre</string>
+    <string name="about_version">Versão %1$s (%2$d)</string>
+    <string name="about_fixed_key">Assinado com chave fixa: as próximas versões instalam por cima desta.</string>
+    <string name="about_temporary_key">Assinado com chave temporária: para instalar outra versão será preciso desinstalar esta, o que apaga os dados.</string>
+</resources>

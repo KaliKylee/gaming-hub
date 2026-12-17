@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+captures/
+local.properties
+*.iml
+.DS_Store
+
+# Chaves de assinatura e senhas: NUNCA vão para o repositório.
+*.jks
+*.keystore
+*.p12
+*.base64
+keystore.properties
