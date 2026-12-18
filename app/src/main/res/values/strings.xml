@@ -113,6 +113,10 @@
     <string name="detail_delete_message">O jogo e a capa saem da biblioteca. O app instalado não é desinstalado.</string>
 
     <!-- Selo de procedência -->
+    <string name="provenance_official_short">OFICIAL</string>
+    <string name="provenance_official_full">PORT OFICIAL</string>
+    <string name="provenance_unofficial_short">NÃO OFICIAL</string>
+    <string name="provenance_unofficial_full">PORT NÃO OFICIAL</string>
     <string name="provenance_unverified_short">NÃO VERIFICADO</string>
     <string name="provenance_manual_short">MANUAL</string>
     <string name="provenance_unverified_full">NÃO VERIFICADO</string>
@@ -120,8 +124,38 @@
     <string name="provenance_why">Por que este selo?</string>
     <string name="provenance_reason_installed">Você adicionou este jogo a partir de um app instalado no aparelho.</string>
     <string name="provenance_reason_manual">Você cadastrou este jogo manualmente.</string>
-    <string name="provenance_reason_no_catalog">O app ainda não confere jogos com um catálogo de ports e certificados; isso chega na Fase 3. Até lá, nenhum jogo é marcado como oficial, e o nome do pacote sozinho nunca decide isso.</string>
+    <string name="provenance_reason_not_checked">A conferência com o catálogo ainda não terminou.</string>
+    <string name="provenance_reason_no_app">Este jogo não tem um app instalado associado, então não há certificado para conferir.</string>
+    <string name="provenance_reason_not_installed">O app associado não foi encontrado neste aparelho, então não foi possível conferir o certificado.</string>
+    <string name="provenance_reason_catalog_empty">O catálogo de ports deste app está vazio, então nenhum jogo pode ser verificado ainda. O nome do pacote sozinho nunca decide isso.</string>
+    <string name="provenance_reason_not_in_catalog">Este jogo não consta no catálogo de ports. Isso não é um julgamento: só quer dizer que não há informação verificável sobre ele.</string>
+    <string name="provenance_reason_cert_unreadable">O pacote consta no catálogo, mas o Android não deixou o app ler o certificado, então não foi possível confirmar.</string>
+    <string name="provenance_reason_cert_mismatch">ATENÇÃO: este app tem o mesmo nome de pacote de \"%1$s\" do catálogo, mas foi assinado com outro certificado. Pode ser uma versão modificada ou de outra origem, por isso não é tratado como verificado.</string>
+    <string name="provenance_reason_match">Verificado no catálogo: o pacote e o certificado deste app batem com a entrada \"%1$s\".</string>
     <string name="provenance_reason_user">Você informou: %1$s. É uma informação sua, que o app não verificou.</string>
+
+    <string name="provenance_entry_title">Entrada do catálogo</string>
+    <string name="provenance_entry_developer">Desenvolvedora: %1$s</string>
+    <string name="provenance_entry_source">Fonte: %1$s</string>
+    <string name="provenance_open_source">Abrir fonte</string>
+    <string name="provenance_tech_title">Detalhes técnicos</string>
+    <string name="provenance_cert_label">Certificado (SHA-256)</string>
+    <string name="provenance_cert_unavailable">Não foi possível ler.</string>
+    <string name="provenance_installer_label">Instalado por</string>
+    <string name="provenance_installer_play">Google Play</string>
+    <string name="provenance_installer_other">Outro app (%1$s)</string>
+    <string name="provenance_installer_unknown">Não informado</string>
+    <string name="provenance_installer_note">Só informativo: de onde o app veio não muda o selo.</string>
+    <string name="provenance_copy_cert">Copiar certificado</string>
+    <string name="provenance_copy_entry">Copiar modelo para o catálogo</string>
+    <string name="provenance_curator_hint">Para incluir este jogo no catálogo, cole o modelo em app/src/main/assets/catalog/catalog.json no GitHub e troque o texto de classification por OFFICIAL_PORT ou UNOFFICIAL_PORT. Port oficial precisa de um link de fonte.</string>
+    <string name="copied">Copiado</string>
+
+    <string name="catalog_title">Catálogo de ports</string>
+    <string name="catalog_entries">Entradas no catálogo: %1$d</string>
+    <string name="catalog_empty_note">O catálogo está vazio. Nenhum jogo recebe o selo de oficial ou não oficial até alguém incluir entradas com certificado verificado.</string>
+    <string name="catalog_source_note">O catálogo vai dentro do app, sem usar internet, e só muda quando sai uma nova versão.</string>
+    <string name="catalog_problems_title">Avisos ao ler o catálogo (%1$d)</string>
 
     <string name="under_construction">Em construção</string>
     <string name="achievements_coming">As conquistas chegam na Fase 5.</string>

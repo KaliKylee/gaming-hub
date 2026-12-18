@@ -3,6 +3,8 @@ package io.github.kalikylee.gaminghub.ui.library
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.kalikylee.gaminghub.domain.classify.ObserveBadges
+import io.github.kalikylee.gaminghub.domain.classify.ProvenanceBadge
 import io.github.kalikylee.gaminghub.domain.library.LibraryFilter
 import io.github.kalikylee.gaminghub.domain.library.SortOrder
 import io.github.kalikylee.gaminghub.domain.library.applyFilter
@@ -32,7 +34,15 @@ data class LibraryUiState(
 class LibraryViewModel @Inject constructor(
     private val gameRepository: GameRepository,
     private val categoryRepository: CategoryRepository,
+    observeBadges: ObserveBadges,
 ) : ViewModel() {
+
+    /**
+     * Selos verificados (catálogo + certificado). Chegam um pouco depois da lista; até lá
+     * a tela mostra o selo sem verificação, que nunca promete mais do que sabe.
+     */
+    val badges: StateFlow<Map<Long, ProvenanceBadge>> = observeBadges(gameRepository.observeGames())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     private val filter = MutableStateFlow(LibraryFilter())
 

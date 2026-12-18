@@ -60,6 +60,7 @@ fun LibraryScreen(
     viewModel: LibraryViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val badges by viewModel.badges.collectAsStateWithLifecycle()
     // O texto da busca fica aqui (e não no ViewModel) para o campo não "pular" ao digitar.
     var query by rememberSaveable { mutableStateOf("") }
     var showAddSheet by rememberSaveable { mutableStateOf(false) }
@@ -143,6 +144,7 @@ fun LibraryScreen(
                             game = game,
                             onClick = { onOpenGame(game.id) },
                             onToggleFavorite = { viewModel.toggleFavorite(game) },
+                            badge = badges[game.id],
                         )
                     }
                 }

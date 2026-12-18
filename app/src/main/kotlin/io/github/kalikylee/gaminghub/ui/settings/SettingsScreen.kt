@@ -30,6 +30,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.kalikylee.gaminghub.BuildConfig
 import io.github.kalikylee.gaminghub.R
+import io.github.kalikylee.gaminghub.domain.classify.PortCatalog
 import io.github.kalikylee.gaminghub.domain.model.AppSettings
 import io.github.kalikylee.gaminghub.domain.model.ThemeMode
 import io.github.kalikylee.gaminghub.ui.components.ScreenScaffold
@@ -37,6 +38,7 @@ import io.github.kalikylee.gaminghub.ui.components.ScreenScaffold
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val catalog by viewModel.catalog.collectAsStateWithLifecycle()
 
     ScreenScaffold(title = stringResource(R.string.settings_title)) { padding ->
         val current = settings ?: return@ScreenScaffold
@@ -49,6 +51,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             AppearanceCard(current, viewModel::setThemeMode, viewModel::setDynamicColor)
+            catalog?.let { CatalogCard(it) }
             AboutCard()
         }
     }
@@ -114,6 +117,33 @@ private fun AppearanceCard(
                 onCheckedChange = null,
                 enabled = supported,
             )
+        }
+    }
+}
+
+@Composable
+private fun CatalogCard(catalog: PortCatalog) {
+    SectionCard(stringResource(R.string.catalog_title)) {
+        Text(stringResource(R.string.catalog_entries, catalog.size))
+        if (catalog.isEmpty) {
+            Text(
+                stringResource(R.string.catalog_empty_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            stringResource(R.string.catalog_source_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (catalog.problems.isNotEmpty()) {
+            Text(
+                stringResource(R.string.catalog_problems_title, catalog.problems.size),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.error,
+            )
+            catalog.problems.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

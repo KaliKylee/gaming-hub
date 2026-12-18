@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.kalikylee.gaminghub.R
+import io.github.kalikylee.gaminghub.domain.classify.ProvenanceBadge
 import io.github.kalikylee.gaminghub.domain.model.Game
 import io.github.kalikylee.gaminghub.domain.usecase.LibrarySummary
 import io.github.kalikylee.gaminghub.ui.components.GameTile
@@ -34,11 +35,13 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val summary by viewModel.summary.collectAsStateWithLifecycle()
+    val badges by viewModel.badges.collectAsStateWithLifecycle()
 
     ScreenScaffold(title = stringResource(R.string.app_name)) { padding ->
         summary?.let {
             HomeContent(
                 summary = it,
+                badges = badges,
                 onOpenGame = onOpenGame,
                 modifier = Modifier
                     .fillMaxSize()
@@ -53,6 +56,7 @@ fun HomeScreen(
 @Composable
 private fun HomeContent(
     summary: LibrarySummary,
+    badges: Map<Long, ProvenanceBadge>,
     onOpenGame: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -78,7 +82,7 @@ private fun HomeContent(
             modifier = Modifier.padding(horizontal = 16.dp),
         )
         if (summary.favorites.isNotEmpty()) {
-            Shelf(stringResource(R.string.home_favorites_title), summary.favorites, onOpenGame)
+            Shelf(stringResource(R.string.home_favorites_title), summary.favorites, badges, onOpenGame)
         }
         if (summary.recentlyAdded.isEmpty()) {
             InfoCard(
@@ -87,13 +91,18 @@ private fun HomeContent(
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
         } else {
-            Shelf(stringResource(R.string.home_recent_title), summary.recentlyAdded, onOpenGame)
+            Shelf(stringResource(R.string.home_recent_title), summary.recentlyAdded, badges, onOpenGame)
         }
     }
 }
 
 @Composable
-private fun Shelf(title: String, games: List<Game>, onOpenGame: (Long) -> Unit) {
+private fun Shelf(
+    title: String,
+    games: List<Game>,
+    badges: Map<Long, ProvenanceBadge>,
+    onOpenGame: (Long) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             title,
@@ -105,7 +114,12 @@ private fun Shelf(title: String, games: List<Game>, onOpenGame: (Long) -> Unit) 
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             items(games, key = { it.id }) { game ->
-                GameTile(game = game, onClick = { onOpenGame(game.id) }, modifier = Modifier.width(132.dp))
+                GameTile(
+                    game = game,
+                    onClick = { onOpenGame(game.id) },
+                    modifier = Modifier.width(132.dp),
+                    badge = badges[game.id],
+                )
             }
         }
     }

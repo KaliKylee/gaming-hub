@@ -3,6 +3,8 @@ package io.github.kalikylee.gaminghub.ui.details
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.kalikylee.gaminghub.domain.classify.GameVerifier
+import io.github.kalikylee.gaminghub.domain.classify.Provenance
 import io.github.kalikylee.gaminghub.domain.model.Category
 import io.github.kalikylee.gaminghub.domain.model.Game
 import io.github.kalikylee.gaminghub.domain.repository.CategoryRepository
@@ -30,6 +32,8 @@ sealed interface DetailUiState {
         val categories: List<Category>,
         /** `true` se o app associado existe neste aparelho e pode ser aberto. */
         val canLaunch: Boolean,
+        /** Selo e motivos, já conferidos com o catálogo e o certificado do app. */
+        val provenance: Provenance,
     ) : DetailUiState
 }
 
@@ -38,6 +42,7 @@ class GameDetailViewModel @Inject constructor(
     private val games: GameRepository,
     categoryRepository: CategoryRepository,
     private val launcher: GameLauncher,
+    private val verifier: GameVerifier,
 ) : ViewModel() {
 
     private val gameId = MutableStateFlow<Long?>(null)
@@ -54,6 +59,7 @@ class GameDetailViewModel @Inject constructor(
                         game = game,
                         categories = categories.filter { it.id in game.categoryIds },
                         canLaunch = game.packageName?.let(launcher::isInstalled) ?: false,
+                        provenance = verifier.provenance(game),
                     )
                 }
             }

@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.kalikylee.gaminghub.R
-import io.github.kalikylee.gaminghub.domain.classify.provenanceOf
 import io.github.kalikylee.gaminghub.domain.model.Game
 import io.github.kalikylee.gaminghub.ui.components.GameCover
 import io.github.kalikylee.gaminghub.ui.components.ProvenanceChip
@@ -128,7 +127,7 @@ private fun DetailContent(
                 style = MaterialTheme.typography.headlineMedium,
             )
 
-            val provenance = provenanceOf(game)
+            val provenance = state.provenance
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ProvenanceChip(provenance.badge, compact = false)
                 TextButton(onClick = { showWhy = true }) {
@@ -182,7 +181,7 @@ private fun DetailContent(
         }
     }
 
-    if (showWhy) ProvenanceDialog(game, onDismiss = { showWhy = false })
+    if (showWhy) ProvenanceDialog(game, state.provenance, onDismiss = { showWhy = false })
     if (showDelete) {
         AlertDialog(
             onDismissRequest = { showDelete = false },

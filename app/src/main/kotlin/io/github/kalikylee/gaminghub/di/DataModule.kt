@@ -14,13 +14,17 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import io.github.kalikylee.gaminghub.data.apps.AndroidGameLauncher
+import io.github.kalikylee.gaminghub.data.apps.PackageManagerAppIdentityReader
 import io.github.kalikylee.gaminghub.data.apps.PackageManagerInstalledApps
+import io.github.kalikylee.gaminghub.data.catalog.AssetCatalogRepository
 import io.github.kalikylee.gaminghub.data.db.CategoryDao
 import io.github.kalikylee.gaminghub.data.db.GameDao
 import io.github.kalikylee.gaminghub.data.db.GamingHubDatabase
 import io.github.kalikylee.gaminghub.data.prefs.DataStoreSettingsRepository
 import io.github.kalikylee.gaminghub.data.repository.RoomCategoryRepository
 import io.github.kalikylee.gaminghub.data.repository.RoomGameRepository
+import io.github.kalikylee.gaminghub.domain.classify.AppIdentityReader
+import io.github.kalikylee.gaminghub.domain.classify.CatalogRepository
 import io.github.kalikylee.gaminghub.domain.repository.CategoryRepository
 import io.github.kalikylee.gaminghub.domain.repository.GameLauncher
 import io.github.kalikylee.gaminghub.domain.repository.GameRepository
@@ -69,6 +73,14 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindGameLauncher(impl: AndroidGameLauncher): GameLauncher
+
+    @Binds
+    @Singleton
+    abstract fun bindCatalogRepository(impl: AssetCatalogRepository): CatalogRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAppIdentityReader(impl: PackageManagerAppIdentityReader): AppIdentityReader
 
     @Binds
     @Singleton

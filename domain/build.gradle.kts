@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 // Módulo Kotlin puro: nada de Android aqui, para poder testar sem emulador.
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 java {
@@ -19,5 +20,7 @@ kotlin {
 dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(libs.javax.inject)
+    // Só para ler o catalog.json (CatalogJson).
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }

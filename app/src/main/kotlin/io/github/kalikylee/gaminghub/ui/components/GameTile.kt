@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import io.github.kalikylee.gaminghub.R
 import io.github.kalikylee.gaminghub.data.covers.CoverPaths
+import io.github.kalikylee.gaminghub.domain.classify.ProvenanceBadge
 import io.github.kalikylee.gaminghub.domain.classify.provenanceOf
 import io.github.kalikylee.gaminghub.domain.model.Game
 
@@ -94,12 +95,14 @@ fun GameTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onToggleFavorite: (() -> Unit)? = null,
+    /** Selo já verificado. Enquanto não chega, mostra o selo conservador (sem verificação). */
+    badge: ProvenanceBadge? = null,
 ) {
     Card(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.large) {
         Box {
             GameCover(game, Modifier.fillMaxWidth().aspectRatio(3f / 4f))
             ProvenanceChip(
-                badge = provenanceOf(game).badge,
+                badge = badge ?: provenanceOf(game).badge,
                 compact = true,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
