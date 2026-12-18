@@ -4,12 +4,23 @@ import io.github.kalikylee.gaminghub.domain.model.Game
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapLatest
 
-/** De onde vem o catálogo de ports. */
+/** De onde vem o catálogo de ports em uso (o do APK ou um baixado e verificado). */
 interface CatalogRepository {
     /** Nunca falha: se o catálogo estiver ilegível, devolve um catálogo vazio com os problemas. */
     suspend fun load(): PortCatalog
+
+    /** O catálogo em uso e de onde ele veio. */
+    suspend fun status(): CatalogStatus
+
+    /** Aumenta toda vez que o catálogo em uso muda, para as telas recalcularem os selos. */
+    val revision: StateFlow<Int>
+
+    /** Esquece o que estava em cache e lê tudo de novo. */
+    suspend fun reload()
 }
 
 /** Lê, do aparelho, a identidade de um app instalado. */
@@ -53,8 +64,11 @@ class GameVerifier @Inject constructor(
 /** Acompanha uma lista de jogos e devolve o selo verificado de cada um. */
 class ObserveBadges @Inject constructor(
     private val verifier: GameVerifier,
+    private val catalogRepository: CatalogRepository,
 ) {
+    /** Também recalcula quando o catálogo em uso muda (por exemplo, depois de atualizar). */
     @OptIn(ExperimentalCoroutinesApi::class)
     operator fun invoke(games: Flow<List<Game>>): Flow<Map<Long, ProvenanceBadge>> =
-        games.mapLatest { verifier.badges(it) }
+        combine(games, catalogRepository.revision) { list, _ -> list }
+            .mapLatest { verifier.badges(it) }
 }

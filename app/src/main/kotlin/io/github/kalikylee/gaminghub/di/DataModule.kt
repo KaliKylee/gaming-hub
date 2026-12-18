@@ -16,7 +16,10 @@ import dagger.hilt.components.SingletonComponent
 import io.github.kalikylee.gaminghub.data.apps.AndroidGameLauncher
 import io.github.kalikylee.gaminghub.data.apps.PackageManagerAppIdentityReader
 import io.github.kalikylee.gaminghub.data.apps.PackageManagerInstalledApps
-import io.github.kalikylee.gaminghub.data.catalog.AssetCatalogRepository
+import io.github.kalikylee.gaminghub.data.catalog.AssetBundledCatalogSource
+import io.github.kalikylee.gaminghub.data.catalog.AssetCatalogKeyProvider
+import io.github.kalikylee.gaminghub.data.catalog.FileRemoteCatalogStore
+import io.github.kalikylee.gaminghub.data.catalog.HttpCatalogDownloader
 import io.github.kalikylee.gaminghub.data.db.CategoryDao
 import io.github.kalikylee.gaminghub.data.db.GameDao
 import io.github.kalikylee.gaminghub.data.db.GamingHubDatabase
@@ -24,7 +27,14 @@ import io.github.kalikylee.gaminghub.data.prefs.DataStoreSettingsRepository
 import io.github.kalikylee.gaminghub.data.repository.RoomCategoryRepository
 import io.github.kalikylee.gaminghub.data.repository.RoomGameRepository
 import io.github.kalikylee.gaminghub.domain.classify.AppIdentityReader
+import io.github.kalikylee.gaminghub.domain.classify.BundledCatalogSource
+import io.github.kalikylee.gaminghub.domain.classify.CatalogDownloader
+import io.github.kalikylee.gaminghub.domain.classify.CatalogJson
+import io.github.kalikylee.gaminghub.domain.classify.CatalogKeyProvider
+import io.github.kalikylee.gaminghub.domain.classify.CatalogParser
 import io.github.kalikylee.gaminghub.domain.classify.CatalogRepository
+import io.github.kalikylee.gaminghub.domain.classify.LayeredCatalogRepository
+import io.github.kalikylee.gaminghub.domain.classify.RemoteCatalogStore
 import io.github.kalikylee.gaminghub.domain.repository.CategoryRepository
 import io.github.kalikylee.gaminghub.domain.repository.GameLauncher
 import io.github.kalikylee.gaminghub.domain.repository.GameRepository
@@ -51,6 +61,9 @@ object DataModule {
     @Provides
     fun provideCategoryDao(database: GamingHubDatabase): CategoryDao = database.categoryDao()
 
+    @Provides
+    fun provideCatalogParser(): CatalogParser = CatalogJson
+
     // Só pode existir uma instância do DataStore por arquivo.
     @Provides
     @Singleton
@@ -74,9 +87,21 @@ abstract class RepositoryModule {
     @Binds
     abstract fun bindGameLauncher(impl: AndroidGameLauncher): GameLauncher
 
+    // LayeredCatalogRepository já é @Singleton (guarda o catálogo em uso e avisa quando muda).
     @Binds
-    @Singleton
-    abstract fun bindCatalogRepository(impl: AssetCatalogRepository): CatalogRepository
+    abstract fun bindCatalogRepository(impl: LayeredCatalogRepository): CatalogRepository
+
+    @Binds
+    abstract fun bindBundledCatalogSource(impl: AssetBundledCatalogSource): BundledCatalogSource
+
+    @Binds
+    abstract fun bindCatalogKeyProvider(impl: AssetCatalogKeyProvider): CatalogKeyProvider
+
+    @Binds
+    abstract fun bindRemoteCatalogStore(impl: FileRemoteCatalogStore): RemoteCatalogStore
+
+    @Binds
+    abstract fun bindCatalogDownloader(impl: HttpCatalogDownloader): CatalogDownloader
 
     @Binds
     @Singleton

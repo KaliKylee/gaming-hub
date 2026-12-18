@@ -74,6 +74,25 @@ class CatalogJsonTest {
     }
 
     @Test
+    fun `le a versao do catalogo e usa zero quando ela falta`() {
+        assertEquals(7, CatalogJson.parse("""{ "schemaVersion": 1, "catalogVersion": 7, "entries": [] }""").version)
+        assertEquals(0, CatalogJson.parse(file("")).version)
+    }
+
+    @Test
+    fun `versao do catalogo negativa e recusada`() {
+        val catalog = CatalogJson.parse("""{ "schemaVersion": 1, "catalogVersion": -1, "entries": [] }""")
+
+        assertTrue(!catalog.isReadable)
+    }
+
+    @Test
+    fun `arquivo ilegivel e marcado como ilegivel e entrada ruim nao`() {
+        assertTrue(!CatalogJson.parse("isto nao e json").isReadable)
+        assertTrue(CatalogJson.parse(file("""{ "id": 5 }""")).isReadable)
+    }
+
+    @Test
     fun `o modelo copiado do app funciona depois de preenchido`() {
         val template = CatalogTemplate.entryFor("Meu \"Jogo\"", identity(certificates = setOf(CERT_A, CERT_B)))
         val edited = template

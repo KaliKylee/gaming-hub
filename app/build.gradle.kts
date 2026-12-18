@@ -30,6 +30,12 @@ android {
         versionCode = env("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "0.1.0"
         buildConfigField("boolean", "HAS_FIXED_KEY", "$hasFixedKey")
+        // De onde o app baixa o catálogo de ports (catalog.json e catalog.json.sig).
+        buildConfigField(
+            "String",
+            "CATALOG_BASE_URL",
+            "\"https://raw.githubusercontent.com/KaliKylee/gaming-hub/main/app/src/main/assets/catalog\"",
+        )
     }
 
     signingConfigs {

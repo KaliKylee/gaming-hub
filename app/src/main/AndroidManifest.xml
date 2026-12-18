@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- O app não pede nenhuma permissão. A regra <queries> abaixo só deixa o app enxergar
-     os apps que têm ícone na tela inicial (para listar e abrir jogos), sem a permissão
-     ampla QUERY_ALL_PACKAGES. -->
+<!-- Única permissão: INTERNET, usada só para baixar o catálogo de ports (dois arquivos públicos,
+     conferidos por assinatura). Nada da sua biblioteca é enviado. A regra <queries> abaixo só deixa
+     o app enxergar os apps que têm ícone na tela inicial (para listar e abrir jogos), sem a
+     permissão ampla QUERY_ALL_PACKAGES. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <queries>
         <intent>

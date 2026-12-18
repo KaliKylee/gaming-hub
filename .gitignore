@@ -13,3 +13,8 @@ local.properties
 *.p12
 *.base64
 keystore.properties
+
+# Chave secreta do catálogo (a pública, catalog-public-key.pem, vai para o repositório).
+catalogo-privada*
+*-privada.pem
+*.key

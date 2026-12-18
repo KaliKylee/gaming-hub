@@ -12,13 +12,14 @@ import kotlinx.serialization.json.intOrNull
  *
  * Formato:
  * ```
- * { "schemaVersion": 1, "entries": [ { "id": "...", "gameName": "...", ... } ] }
+ * { "schemaVersion": 1, "catalogVersion": 7, "entries": [ { "id": "...", "gameName": "...", ... } ] }
  * ```
+ * `catalogVersion` (opcional, padrão 0) é aumentado a cada publicação assinada.
  * Uma entrada com erro é ignorada (e avisada em Ajustes) sem derrubar as demais.
  * Arquivo ilegível ou de versão desconhecida resulta em catálogo vazio: na dúvida,
  * nenhum jogo é marcado como verificado.
  */
-object CatalogJson {
+object CatalogJson : CatalogParser {
     const val SUPPORTED_SCHEMA = 1
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -35,22 +36,24 @@ object CatalogJson {
         val notes: String? = null,
     )
 
-    fun parse(text: String): PortCatalog {
+    override fun parse(text: String): PortCatalog {
         val root = try {
             json.parseToJsonElement(text)
         } catch (e: Exception) {
-            return PortCatalog.withProblems(listOf("O catálogo não é um JSON válido."))
+            return PortCatalog.unreadable(listOf("O catálogo não é um JSON válido."))
         }
-        if (root !is JsonObject) return PortCatalog.withProblems(listOf("O catálogo precisa ser um objeto JSON."))
+        if (root !is JsonObject) return PortCatalog.unreadable(listOf("O catálogo precisa ser um objeto JSON."))
 
         val version = (root["schemaVersion"] as? JsonPrimitive)?.intOrNull
         if (version != SUPPORTED_SCHEMA) {
-            return PortCatalog.withProblems(
+            return PortCatalog.unreadable(
                 listOf("Versão do catálogo não suportada (esperado $SUPPORTED_SCHEMA, veio ${version ?: "nenhuma"})."),
             )
         }
+        val catalogVersion = (root["catalogVersion"] as? JsonPrimitive)?.intOrNull ?: 0
+        if (catalogVersion < 0) return PortCatalog.unreadable(listOf("catalogVersion não pode ser negativo."))
         val list = root["entries"] as? JsonArray
-            ?: return PortCatalog.withProblems(listOf("O catálogo não tem a lista \"entries\"."))
+            ?: return PortCatalog.unreadable(listOf("O catálogo não tem a lista \"entries\"."))
 
         val valid = mutableListOf<CatalogEntry>()
         val problems = mutableListOf<String>()
@@ -77,6 +80,6 @@ object CatalogJson {
                 is EntryCheck.Invalid -> problems += "Entrada $number ignorada: ${check.reason}."
             }
         }
-        return PortCatalog.of(valid, problems)
+        return PortCatalog.of(valid, problems, catalogVersion)
     }
 }

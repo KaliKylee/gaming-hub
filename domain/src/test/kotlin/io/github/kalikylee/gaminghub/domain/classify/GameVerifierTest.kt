@@ -3,7 +3,9 @@ package io.github.kalikylee.gaminghub.domain.classify
 import io.github.kalikylee.gaminghub.domain.FakeGameRepository
 import io.github.kalikylee.gaminghub.domain.game
 import io.github.kalikylee.gaminghub.domain.model.Registration
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -64,12 +66,38 @@ class GameVerifierTest {
     @Test
     fun `ObserveBadges acompanha a lista de jogos`() = runBlocking {
         val repo = FakeGameRepository(listOf(game(id = 1, packageName = pkg, registration = Registration.AUTOMATIC)))
+        val catalogs = FakeCatalogRepository(catalogOf(entry()))
         val observe = ObserveBadges(
-            GameVerifier(FakeCatalogRepository(catalogOf(entry())), FakeAppIdentityReader(mapOf(pkg to identity()))),
+            GameVerifier(catalogs, FakeAppIdentityReader(mapOf(pkg to identity()))),
+            catalogs,
         )
 
         val first = observe(repo.observeGames()).first()
 
         assertEquals(mapOf(1L to ProvenanceBadge.OFFICIAL_PORT), first)
+    }
+
+    @Test
+    fun `ObserveBadges recalcula quando o catalogo muda`() = runBlocking {
+        val repo = FakeGameRepository(listOf(game(id = 1, packageName = pkg, registration = Registration.AUTOMATIC)))
+        val catalogs = FakeCatalogRepository(PortCatalog.EMPTY)
+        val observe = ObserveBadges(
+            GameVerifier(catalogs, FakeAppIdentityReader(mapOf(pkg to identity()))),
+            catalogs,
+        )
+        val seen = mutableListOf<Map<Long, ProvenanceBadge>>()
+
+        val job = launch(Dispatchers.Unconfined) { observe(repo.observeGames()).collect { seen += it } }
+        catalogs.catalog = catalogOf(entry())
+        catalogs.reload()
+        job.cancel()
+
+        assertEquals(
+            listOf(
+                mapOf(1L to ProvenanceBadge.UNVERIFIED),
+                mapOf(1L to ProvenanceBadge.OFFICIAL_PORT),
+            ),
+            seen,
+        )
     }
 }

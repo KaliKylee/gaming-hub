@@ -3,6 +3,7 @@ package io.github.kalikylee.gaminghub.ui.details
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.kalikylee.gaminghub.domain.classify.CatalogRepository
 import io.github.kalikylee.gaminghub.domain.classify.GameVerifier
 import io.github.kalikylee.gaminghub.domain.classify.Provenance
 import io.github.kalikylee.gaminghub.domain.model.Category
@@ -43,6 +44,7 @@ class GameDetailViewModel @Inject constructor(
     categoryRepository: CategoryRepository,
     private val launcher: GameLauncher,
     private val verifier: GameVerifier,
+    private val catalogRepository: CatalogRepository,
 ) : ViewModel() {
 
     private val gameId = MutableStateFlow<Long?>(null)
@@ -51,7 +53,12 @@ class GameDetailViewModel @Inject constructor(
     val state: StateFlow<DetailUiState> = gameId
         .filterNotNull()
         .flatMapLatest { id ->
-            combine(games.observeGame(id), categoryRepository.observeCategories()) { game, categories ->
+            // A revisão do catálogo faz o selo ser conferido de novo depois de uma atualização.
+            combine(
+                games.observeGame(id),
+                categoryRepository.observeCategories(),
+                catalogRepository.revision,
+            ) { game, categories, _ ->
                 if (game == null) {
                     DetailUiState.Missing
                 } else {

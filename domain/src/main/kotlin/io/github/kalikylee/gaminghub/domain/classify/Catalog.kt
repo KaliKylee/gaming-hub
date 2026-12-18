@@ -100,11 +100,19 @@ fun RawCatalogEntry.validate(): EntryCheck {
     )
 }
 
-/** Catálogo já validado. Entradas repetidas ou conflitantes ficam de fora, com aviso. */
+/**
+ * Catálogo já validado. Entradas repetidas ou conflitantes ficam de fora, com aviso.
+ *
+ * [version] é o número que quem cuida do catálogo aumenta a cada publicação. Ele impede que
+ * uma cópia antiga (e legitimamente assinada) seja usada no lugar de uma mais nova.
+ */
 class PortCatalog private constructor(
     val entries: List<CatalogEntry>,
     /** Problemas encontrados ao ler o catálogo, em português. */
     val problems: List<String>,
+    val version: Int,
+    /** `false` quando o arquivo inteiro não pôde ser lido (formato ou versão desconhecidos). */
+    val isReadable: Boolean,
 ) {
     private val byPackage: Map<String, List<CatalogEntry>> = entries.groupBy { it.packageName }
 
@@ -113,16 +121,21 @@ class PortCatalog private constructor(
 
     fun entriesFor(packageName: String): List<CatalogEntry> = byPackage[packageName].orEmpty()
 
-    companion object {
-        val EMPTY = PortCatalog(emptyList(), emptyList())
+    fun plusProblems(extra: List<String>): PortCatalog =
+        if (extra.isEmpty()) this else PortCatalog(entries, problems + extra, version, isReadable)
 
-        fun withProblems(problems: List<String>) = PortCatalog(emptyList(), problems)
+    companion object {
+        val EMPTY = PortCatalog(emptyList(), emptyList(), version = 0, isReadable = true)
+
+        /** Arquivo ilegível: nenhum jogo será verificado por ele. */
+        fun unreadable(problems: List<String>) =
+            PortCatalog(emptyList(), problems, version = 0, isReadable = false)
 
         /**
          * A primeira entrada vence: um id repetido, ou o mesmo pacote com certificado
          * em comum, seria uma afirmação contraditória sobre o mesmo app.
          */
-        fun of(candidates: List<CatalogEntry>, problems: List<String> = emptyList()): PortCatalog {
+        fun of(candidates: List<CatalogEntry>, problems: List<String> = emptyList(), version: Int = 0): PortCatalog {
             val accepted = mutableListOf<CatalogEntry>()
             val allProblems = problems.toMutableList()
             for (candidate in candidates) {
@@ -137,7 +150,7 @@ class PortCatalog private constructor(
                     else -> accepted += candidate
                 }
             }
-            return PortCatalog(accepted, allProblems)
+            return PortCatalog(accepted, allProblems, version, isReadable = true)
         }
     }
 }

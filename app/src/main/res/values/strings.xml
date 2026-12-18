@@ -152,10 +152,27 @@
     <string name="copied">Copiado</string>
 
     <string name="catalog_title">Catálogo de ports</string>
+    <string name="catalog_version">Versão do catálogo: %1$d</string>
     <string name="catalog_entries">Entradas no catálogo: %1$d</string>
+    <string name="catalog_origin_bundled">Origem: vem dentro do app.</string>
+    <string name="catalog_origin_downloaded">Origem: baixado e conferido pela assinatura em %1$s.</string>
+    <string name="catalog_last_check">Última verificação: %1$s</string>
+    <string name="catalog_never_checked">Nunca verificado pela internet.</string>
     <string name="catalog_empty_note">O catálogo está vazio. Nenhum jogo recebe o selo de oficial ou não oficial até alguém incluir entradas com certificado verificado.</string>
-    <string name="catalog_source_note">O catálogo vai dentro do app, sem usar internet, e só muda quando sai uma nova versão.</string>
+    <string name="catalog_update_now">Atualizar catálogo agora</string>
+    <string name="catalog_no_key">Este app ainda não tem a chave pública do catálogo, então a atualização pela internet está desativada. O catálogo que vem dentro do app continua valendo.</string>
+    <string name="catalog_auto_title">Atualizar sozinho</string>
+    <string name="catalog_auto_body">Desligado por padrão. Ligado, o app confere o catálogo ao abrir, no máximo uma vez por dia.</string>
+    <string name="catalog_privacy_note">A atualização só baixa dois arquivos públicos (o catálogo e a assinatura dele) do GitHub. Nada da sua biblioteca, de contas ou do aparelho é enviado; o GitHub só enxerga o endereço de internet, como em qualquer site. Um catálogo só é aceito se a assinatura bater com a chave guardada no app.</string>
     <string name="catalog_problems_title">Avisos ao ler o catálogo (%1$d)</string>
+    <string name="catalog_result_updated">Catálogo atualizado para a versão %1$d (%2$d entradas).</string>
+    <string name="catalog_result_up_to_date">Você já tem a versão mais recente (%1$d).</string>
+    <string name="catalog_result_no_key">Este app ainda não tem a chave do catálogo, então não atualiza pela internet.</string>
+    <string name="catalog_result_running">Já existe uma atualização em andamento.</string>
+    <string name="catalog_result_download">Não consegui baixar o catálogo. Verifique a internet e tente de novo.</string>
+    <string name="catalog_result_signature">A assinatura do catálogo não confere, então ele foi recusado. Se você acabou de publicar, espere alguns minutos e tente de novo.</string>
+    <string name="catalog_result_unreadable">O catálogo baixado está com defeito e foi recusado.</string>
+    <string name="catalog_result_older">O catálogo publicado é mais antigo que o que você já tem, então foi recusado.</string>
 
     <string name="under_construction">Em construção</string>
     <string name="achievements_coming">As conquistas chegam na Fase 5.</string>

@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.kalikylee.gaminghub.domain.model.AppSettings
@@ -29,6 +30,8 @@ class DataStoreSettingsRepository @Inject constructor(
                 themeMode = ThemeMode.entries.firstOrNull { it.name == preferences[THEME_MODE] }
                     ?: ThemeMode.DARK,
                 useDynamicColor = preferences[DYNAMIC_COLOR] ?: false,
+                autoUpdateCatalog = preferences[AUTO_UPDATE_CATALOG] ?: false,
+                lastCatalogCheckMillis = preferences[LAST_CATALOG_CHECK] ?: 0L,
             )
         }
 
@@ -40,8 +43,18 @@ class DataStoreSettingsRepository @Inject constructor(
         dataStore.edit { it[DYNAMIC_COLOR] = enabled }
     }
 
+    override suspend fun setAutoUpdateCatalog(enabled: Boolean) {
+        dataStore.edit { it[AUTO_UPDATE_CATALOG] = enabled }
+    }
+
+    override suspend fun setCatalogChecked(nowMillis: Long) {
+        dataStore.edit { it[LAST_CATALOG_CHECK] = nowMillis }
+    }
+
     private companion object {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        val AUTO_UPDATE_CATALOG = booleanPreferencesKey("auto_update_catalog")
+        val LAST_CATALOG_CHECK = longPreferencesKey("last_catalog_check")
     }
 }
