@@ -1,11 +1,8 @@
 package io.github.kalikylee.gaminghub.domain.usecase
 
-import io.github.kalikylee.gaminghub.domain.model.Game
-import io.github.kalikylee.gaminghub.domain.model.Registration
-import io.github.kalikylee.gaminghub.domain.repository.GameRepository
-import kotlinx.coroutines.flow.Flow
+import io.github.kalikylee.gaminghub.domain.FakeGameRepository
+import io.github.kalikylee.gaminghub.domain.game
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -15,43 +12,36 @@ class ObserveLibrarySummaryTest {
 
     @Test
     fun `biblioteca vazia gera resumo zerado`() = runBlocking {
-        val summary = summaryOf(emptyList())
+        val summary = ObserveLibrarySummary(FakeGameRepository())().first()
 
         assertEquals(0, summary.totalGames)
         assertEquals(0, summary.favoriteGames)
+        assertTrue(summary.favorites.isEmpty())
         assertTrue(summary.recentlyAdded.isEmpty())
     }
 
     @Test
     fun `conta favoritos e ordena os mais recentes primeiro`() = runBlocking {
-        val games = (1L..7L).map { game(id = it, addedAt = it * 100, favorite = it % 2 == 0L) }
+        val games = (1L..12L).map { game(id = it, addedAt = it * 100, favorite = it % 2 == 0L) }
 
-        val summary = summaryOf(games)
+        val summary = ObserveLibrarySummary(FakeGameRepository(games))().first()
 
-        assertEquals(7, summary.totalGames)
-        assertEquals(3, summary.favoriteGames)
-        assertEquals(listOf(7L, 6L, 5L, 4L, 3L), summary.recentlyAdded.map { it.id })
+        assertEquals(12, summary.totalGames)
+        assertEquals(6, summary.favoriteGames)
+        assertEquals((12L downTo 3L).toList(), summary.recentlyAdded.map { it.id })
+        assertTrue(summary.favorites.all { it.isFavorite })
     }
 
-    private suspend fun summaryOf(games: List<Game>): LibrarySummary {
-        val repository = object : GameRepository {
-            override fun observeGames(): Flow<List<Game>> = flowOf(games)
-        }
-        return ObserveLibrarySummary(repository)().first()
-    }
+    @Test
+    fun `favoritos saem em ordem alfabetica`() = runBlocking {
+        val games = listOf(
+            game(id = 1, name = "zelda", favorite = true),
+            game(id = 2, name = "Celeste", favorite = true),
+            game(id = 3, name = "Outro", favorite = false),
+        )
 
-    private fun game(id: Long, addedAt: Long, favorite: Boolean) = Game(
-        id = id,
-        name = "Jogo $id",
-        coverUri = null,
-        developer = null,
-        publisher = null,
-        description = null,
-        sourcePlatform = null,
-        packageName = null,
-        registration = Registration.MANUAL,
-        userClassification = null,
-        isFavorite = favorite,
-        addedAtEpochMillis = addedAt,
-    )
+        val summary = ObserveLibrarySummary(FakeGameRepository(games))().first()
+
+        assertEquals(listOf("Celeste", "zelda"), summary.favorites.map { it.name })
+    }
 }

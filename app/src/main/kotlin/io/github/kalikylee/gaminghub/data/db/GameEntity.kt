@@ -9,6 +9,8 @@ import androidx.room3.PrimaryKey
 data class GameEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
+    // Caminho relativo da capa dentro do armazenamento privado do app (ex.: covers/abc.jpg).
+    // O nome da coluna ficou "cover_uri" desde a versão 1 do banco, para não exigir migração.
     @ColumnInfo(name = "cover_uri") val coverUri: String?,
     val developer: String?,
     val publisher: String?,

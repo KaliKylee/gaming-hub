@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.map
 data class LibrarySummary(
     val totalGames: Int,
     val favoriteGames: Int,
+    val favorites: List<Game>,
     val recentlyAdded: List<Game>,
 )
 
@@ -17,14 +18,16 @@ class ObserveLibrarySummary @Inject constructor(
     private val games: GameRepository,
 ) {
     operator fun invoke(): Flow<LibrarySummary> = games.observeGames().map { list ->
+        val favorites = list.filter { it.isFavorite }
         LibrarySummary(
             totalGames = list.size,
-            favoriteGames = list.count { it.isFavorite },
-            recentlyAdded = list.sortedByDescending { it.addedAtEpochMillis }.take(RECENT_LIMIT),
+            favoriteGames = favorites.size,
+            favorites = favorites.sortedBy { it.name.lowercase() }.take(SHELF_LIMIT),
+            recentlyAdded = list.sortedByDescending { it.addedAtEpochMillis }.take(SHELF_LIMIT),
         )
     }
 
     companion object {
-        const val RECENT_LIMIT = 5
+        const val SHELF_LIMIT = 10
     }
 }

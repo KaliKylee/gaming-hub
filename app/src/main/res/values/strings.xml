@@ -8,15 +8,120 @@
     <string name="nav_stats">Estatísticas</string>
     <string name="nav_settings">Ajustes</string>
 
+    <!-- Ações comuns -->
+    <string name="action_back">Voltar</string>
+    <string name="action_add">Adicionar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_clear">Limpar</string>
+    <string name="action_ok">Ok</string>
+
+    <!-- Início -->
     <string name="home_total_games">Jogos</string>
     <string name="home_favorites">Favoritos</string>
+    <string name="home_favorites_title">Favoritos</string>
     <string name="home_playtime_title">Tempo de jogo</string>
     <string name="home_playtime_unavailable">Ainda não é medido. Essa função chega na Fase 4.</string>
     <string name="home_recent_title">Adicionados recentemente</string>
-    <string name="home_recent_empty">Nenhum jogo ainda.</string>
+    <string name="home_recent_empty">Nenhum jogo ainda. Adicione jogos na Biblioteca.</string>
 
+    <!-- Biblioteca -->
+    <string name="library_search_hint">Buscar por nome</string>
+    <string name="library_filter_all">Todos</string>
+    <string name="library_filter_favorites">Favoritos</string>
+    <string name="library_sort">Ordenar</string>
+    <string name="sort_name_asc">Nome (A–Z)</string>
+    <string name="sort_name_desc">Nome (Z–A)</string>
+    <string name="sort_recent">Adicionados recentemente</string>
+    <string name="library_categories_manage">Gerenciar categorias</string>
     <string name="library_empty_title">Sua biblioteca está vazia</string>
-    <string name="library_empty_message">Adicionar jogos chega na Fase 2.</string>
+    <string name="library_empty_message">Adicione jogos a partir dos apps instalados ou cadastre um manualmente.</string>
+    <string name="library_no_results_title">Nenhum jogo encontrado</string>
+    <string name="library_no_results_message">Tente outra busca ou limpe os filtros.</string>
+    <string name="library_clear_filters">Limpar filtros</string>
+    <string name="add_sheet_title">Adicionar jogo</string>
+    <string name="add_from_installed">De apps instalados</string>
+    <string name="add_from_installed_hint">Escolha, na lista dos seus apps, quais são jogos.</string>
+    <string name="add_manually">Cadastrar manualmente</string>
+    <string name="add_manually_hint">Nome, capa, desenvolvedora e outras informações.</string>
+    <string name="favorite_add">Favoritar</string>
+    <string name="favorite_remove">Remover dos favoritos</string>
+    <string name="categories_title">Categorias</string>
+    <string name="categories_new_hint">Nova categoria</string>
+    <string name="categories_empty">Nenhuma categoria ainda.</string>
+    <string name="categories_delete_title">Excluir a categoria \"%1$s\"?</string>
+    <string name="categories_delete_message">Os jogos continuam na biblioteca; só perdem esta categoria.</string>
+
+    <!-- Adicionar de apps instalados -->
+    <string name="installed_title">Adicionar de apps instalados</string>
+    <string name="installed_hint">O Android não informa quais apps são jogos. Marque só os que forem.</string>
+    <string name="installed_search_hint">Buscar app</string>
+    <string name="installed_in_library">Já na biblioteca</string>
+    <string name="installed_loading">Lendo os apps instalados…</string>
+    <string name="installed_empty">Nenhum app encontrado.</string>
+    <string name="installed_add_selected">Adicionar selecionados (%1$d)</string>
+
+    <!-- Formulário -->
+    <string name="edit_title_new">Novo jogo</string>
+    <string name="edit_title_edit">Editar jogo</string>
+    <string name="edit_name">Nome</string>
+    <string name="edit_name_required">Informe o nome do jogo.</string>
+    <string name="edit_developer">Desenvolvedora</string>
+    <string name="edit_publisher">Publicadora</string>
+    <string name="edit_description">Descrição</string>
+    <string name="edit_platform">Plataforma de origem</string>
+    <string name="edit_platform_hint">Onde o jogo foi lançado originalmente</string>
+    <string name="edit_cover">Capa</string>
+    <string name="edit_cover_choose">Escolher imagem</string>
+    <string name="edit_cover_change">Trocar imagem</string>
+    <string name="edit_cover_remove">Remover capa</string>
+    <string name="edit_cover_failed">Não foi possível usar essa imagem.</string>
+    <string name="edit_app">App associado</string>
+    <string name="edit_app_none">Nenhum. Sem app associado, o botão de abrir o jogo fica indisponível.</string>
+    <string name="edit_app_choose">Escolher app instalado</string>
+    <string name="edit_app_change">Trocar app</string>
+    <string name="edit_app_remove">Remover</string>
+    <string name="edit_app_sheet_title">Escolha o app deste jogo</string>
+    <string name="edit_class">Classificação</string>
+    <string name="edit_class_hint">Informada por você. O app ainda não verifica ports; isso chega na Fase 3.</string>
+    <string name="edit_categories">Categorias</string>
+    <string name="edit_categories_new">Nova categoria</string>
+    <string name="edit_text_too_long">Algum texto está longo demais.</string>
+    <string name="edit_save_failed">Não foi possível salvar.</string>
+    <string name="edit_not_found">Este jogo não existe mais.</string>
+    <string name="class_none">Não informar</string>
+    <string name="class_official">Port oficial</string>
+    <string name="class_unofficial">Port não oficial</string>
+    <string name="class_unverified">Não verificado</string>
+
+    <!-- Detalhes -->
+    <string name="detail_open">Abrir jogo</string>
+    <string name="detail_open_failed">Não foi possível abrir este app.</string>
+    <string name="detail_not_installed">O app associado não está instalado neste aparelho.</string>
+    <string name="detail_no_app">Nenhum app associado. Edite o jogo para escolher um.</string>
+    <string name="detail_developer">Desenvolvedora</string>
+    <string name="detail_publisher">Publicadora</string>
+    <string name="detail_platform">Plataforma de origem</string>
+    <string name="detail_package">Pacote</string>
+    <string name="detail_description">Descrição</string>
+    <string name="detail_user_class">Classificação informada por você: %1$s</string>
+    <string name="detail_added">Adicionado em %1$s</string>
+    <string name="detail_delete_title">Excluir \"%1$s\"?</string>
+    <string name="detail_delete_message">O jogo e a capa saem da biblioteca. O app instalado não é desinstalado.</string>
+
+    <!-- Selo de procedência -->
+    <string name="provenance_unverified_short">NÃO VERIFICADO</string>
+    <string name="provenance_manual_short">MANUAL</string>
+    <string name="provenance_unverified_full">NÃO VERIFICADO</string>
+    <string name="provenance_manual_full">ADICIONADO MANUALMENTE</string>
+    <string name="provenance_why">Por que este selo?</string>
+    <string name="provenance_reason_installed">Você adicionou este jogo a partir de um app instalado no aparelho.</string>
+    <string name="provenance_reason_manual">Você cadastrou este jogo manualmente.</string>
+    <string name="provenance_reason_no_catalog">O app ainda não confere jogos com um catálogo de ports e certificados; isso chega na Fase 3. Até lá, nenhum jogo é marcado como oficial, e o nome do pacote sozinho nunca decide isso.</string>
+    <string name="provenance_reason_user">Você informou: %1$s. É uma informação sua, que o app não verificou.</string>
 
     <string name="under_construction">Em construção</string>
     <string name="achievements_coming">As conquistas chegam na Fase 5.</string>

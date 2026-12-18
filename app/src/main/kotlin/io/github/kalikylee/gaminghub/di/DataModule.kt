@@ -13,11 +13,18 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import io.github.kalikylee.gaminghub.data.apps.AndroidGameLauncher
+import io.github.kalikylee.gaminghub.data.apps.PackageManagerInstalledApps
+import io.github.kalikylee.gaminghub.data.db.CategoryDao
 import io.github.kalikylee.gaminghub.data.db.GameDao
 import io.github.kalikylee.gaminghub.data.db.GamingHubDatabase
 import io.github.kalikylee.gaminghub.data.prefs.DataStoreSettingsRepository
+import io.github.kalikylee.gaminghub.data.repository.RoomCategoryRepository
 import io.github.kalikylee.gaminghub.data.repository.RoomGameRepository
+import io.github.kalikylee.gaminghub.domain.repository.CategoryRepository
+import io.github.kalikylee.gaminghub.domain.repository.GameLauncher
 import io.github.kalikylee.gaminghub.domain.repository.GameRepository
+import io.github.kalikylee.gaminghub.domain.repository.InstalledAppsRepository
 import io.github.kalikylee.gaminghub.domain.repository.SettingsRepository
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +44,9 @@ object DataModule {
     @Provides
     fun provideGameDao(database: GamingHubDatabase): GameDao = database.gameDao()
 
+    @Provides
+    fun provideCategoryDao(database: GamingHubDatabase): CategoryDao = database.categoryDao()
+
     // Só pode existir uma instância do DataStore por arquivo.
     @Provides
     @Singleton
@@ -50,6 +60,15 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindGameRepository(impl: RoomGameRepository): GameRepository
+
+    @Binds
+    abstract fun bindCategoryRepository(impl: RoomCategoryRepository): CategoryRepository
+
+    @Binds
+    abstract fun bindInstalledAppsRepository(impl: PackageManagerInstalledApps): InstalledAppsRepository
+
+    @Binds
+    abstract fun bindGameLauncher(impl: AndroidGameLauncher): GameLauncher
 
     @Binds
     @Singleton
